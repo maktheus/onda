@@ -78,6 +78,13 @@ tokenização (divergentes e mais pesados), implementamos **WordPiece em Kotlin 
   **normalização L2**. Com vetores L2-normalizados, cosseno = produto interno (mais barato).
 - Família consagrada para sentence embeddings; export ONNX e quantização são bem trilhados.
 
+![Similaridade de cosseno: a intuição geométrica (ângulo entre vetores) e a curva cos(θ), de +1 (igual) a −1 (oposto).](cosine_similarity.png)
+
+> **Por que normalizar (L2):** com `‖A‖ = ‖B‖ = 1`, o denominador da fórmula do cosseno some
+> e `cos(θ) = A·B` — só um produto escalar (uma multiplicação e uma soma por dimensão, sem
+> divisão nem raiz quadrada). Num celular offline, é o que mantém a busca rápida e leve.
+> Figura reproduzível via `docs/plot_cosine.py`.
+
 ### D5 — Modelo **embarcado** no app no v0 (entrega OTA é feature paga, v2)
 
 No v0 o `.onnx` e o `vocab.txt` vão nos assets/resources do app de exemplo. Download e
